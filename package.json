@@ -13,5 +13,8 @@
     "@fontsource/cormorant-garamond": "^5.2.8",
     "@fontsource/dm-sans": "^5.2.8",
     "astro": "^5.15.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.169.1"
   }
 }

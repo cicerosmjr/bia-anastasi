@@ -1,8 +1,8 @@
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
-// Site estático para o Cloudflare Pages.
-// Build: npm run build. Pasta de saída: dist.
+// Site estático. Build: npm run build. Saída: dist.
+// O Cloudflare publica com `npx wrangler deploy` (wrangler.jsonc).
 export default defineConfig({
   site: 'https://bianastasi.com.br',
   trailingSlash: 'never',
