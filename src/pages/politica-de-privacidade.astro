@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { privacyJsonLd, serializeLd } from '../data/schema';
+import { privacySections, site } from '../data/site';
+
+const title = `Política de Privacidade | ${site.name}`;
+const description =
+  'Rascunho de como Bia Anastasi trata os dados pessoais recebidos pelo WhatsApp, pelo e-mail e pelo Instagram.';
+---
+
+<Base title={title} description={description} jsonLd={serializeLd(privacyJsonLd())} legal>
+  <article class="legal">
+    <div class="wrap">
+      <p class="kicker">LGPD</p>
+      <h1>Política de Privacidade</h1>
+      <p>
+        Sua mensagem chega por um canal que você escolhe. Esta página explica, em linguagem direta, quais dados podem ser recebidos e para que servem.
+      </p>
+      {
+        privacySections.map((section) => (
+          <section>
+            <h2>{section.title}</h2>
+            {section.paragraphs.map((paragraph) => (
+              <p>
+                {paragraph.split(site.email).map((part, index, parts) => (
+                  <>
+                    {part}
+                    {index < parts.length - 1 && <a href={`mailto:${site.email}`}>{site.email}</a>}
+                  </>
+                ))}
+              </p>
+            ))}
+            {section.items && (
+              <ul>
+                {section.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            )}
+            {section.after?.map((paragraph) => <p>{paragraph}</p>)}
+          </section>
+        ))
+      }
+      <p>Última atualização: {site.privacyUpdated}.</p>
+      <a class="back" href="/">Voltar ao início</a>
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,44 @@
+---
+import Monogram from './Monogram.astro';
+import { footerNotes, site, waLink } from '../data/site';
+
+interface Props {
+  legal?: boolean;
+}
+
+const { legal = false } = Astro.props;
+---
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-brand">
+      <Monogram class="footer-mark" />
+      <p class="footer-name">
+        {site.name} <span aria-hidden="true">|</span> {site.area}
+      </p>
+    </div>
+    <div class="footer-meta">
+      <p>
+        {site.givenName}<br />
+        Psicóloga, {site.crp}<br />
+        Psicoterapia individual online para adultos<br />
+        Abordagem: {site.approach}<br />
+        Referência profissional: {site.city}, {site.regionName}
+      </p>
+      <p>
+        <a href={waLink()} target="_blank" rel="noopener noreferrer">WhatsApp: {site.phoneDisplay}</a><br />
+        <a href={`mailto:${site.email}`}>{site.email}</a><br />
+        <a href={site.instagram} rel="me noopener noreferrer" target="_blank">Instagram {site.instagramHandle}</a>
+      </p>
+    </div>
+    {footerNotes.map((note) => <p class="footer-note">{note}</p>)}
+    <p class="footer-copy">
+      © {site.name} | {site.area}. {site.givenName}, Psicóloga, {site.crp}.
+    </p>
+    <div class="legal-bar">
+      <a href="/politica-de-privacidade">Política de Privacidade</a>
+      <a href="/#atendimento">Informações sobre o atendimento</a>
+      {legal && <a href="/">Voltar ao início</a>}
+    </div>
+  </div>
+</footer>

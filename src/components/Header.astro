@@ -1,0 +1,85 @@
+---
+import Button from './Button.astro';
+import Monogram from './Monogram.astro';
+import { nav, site, waLink } from '../data/site';
+
+interface Props {
+  legal?: boolean;
+}
+
+const { legal = false } = Astro.props;
+const whatsapp = waLink();
+---
+
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="logo" href="/">
+      <Monogram class="logo-mark" />
+      <span class="logo-text">
+        <span class="logo-name">{site.name}</span>
+        <span class="logo-area">
+          <span class="logo-rule" aria-hidden="true"></span>
+          {site.area}
+          <span class="logo-rule" aria-hidden="true"></span>
+        </span>
+      </span>
+    </a>
+    {
+      !legal && (
+        <>
+          <input class="menu-toggle" id="menu-toggle" type="checkbox" />
+          <label class="menu-button" for="menu-toggle">
+            <span class="menu-open">Menu</span>
+            <span class="menu-close">Fechar</span>
+          </label>
+          <nav class="nav" aria-label="Seções">
+            {nav.map((item) => (
+              <a href={item.href}>{item.label}</a>
+            ))}
+            <Button variant="whatsapp" href={whatsapp} compact>
+              {site.cta}
+            </Button>
+          </nav>
+        </>
+      )
+    }
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector('.header');
+  const syncHeader = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+  syncHeader();
+  window.addEventListener('scroll', syncHeader, { passive: true });
+
+  const navLinks = document.querySelectorAll<HTMLAnchorElement>('.nav a');
+  navLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      const toggle = document.querySelector<HTMLInputElement>('#menu-toggle');
+      if (toggle) toggle.checked = false;
+    });
+  });
+
+  const byId = new Map<string, HTMLAnchorElement>();
+  navLinks.forEach((link) => {
+    const id = link.hash.replace('#', '');
+    if (id && !link.classList.contains('btn')) byId.set(id, link);
+  });
+  const sections = [...byId.keys()]
+    .map((id) => document.getElementById(id))
+    .filter((section): section is HTMLElement => Boolean(section));
+  if (sections.length) {
+    const navObs = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!visible) return;
+        navLinks.forEach((link) => link.classList.remove('is-active'));
+        byId.get(visible.target.id)?.classList.add('is-active');
+      },
+      { rootMargin: '-45% 0px -45% 0px', threshold: [0, 0.2, 0.5] },
+    );
+    sections.forEach((section) => navObs.observe(section));
+  }
+</script>

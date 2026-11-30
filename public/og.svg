@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#E8DDCC"/>
+  <rect y="508" width="1200" height="122" fill="#687A6B"/>
+  <path d="M860 40c120 40 210 150 210 270" fill="none" stroke="#B69B66" stroke-width="3"/>
+  <path d="M920 90c90 36 160 120 160 210" fill="none" stroke="#B69B66" stroke-width="2"/>
+  <text x="72" y="210" fill="#2B2B2B" font-family="Georgia, Times New Roman, serif" font-size="76">Bia Anastasi</text>
+  <line x1="76" y1="248" x2="210" y2="248" stroke="#B69B66" stroke-width="2"/>
+  <text x="228" y="256" fill="#2B2B2B" font-family="Segoe UI, sans-serif" font-size="20" font-weight="700" letter-spacing="3">PSICOLOGIA ONLINE</text>
+  <line x1="530" y1="248" x2="664" y2="248" stroke="#B69B66" stroke-width="2"/>
+  <text x="72" y="340" fill="#687A6B" font-family="Georgia, serif" font-size="34" font-style="italic">Compreender suas emo&#231;&#245;es. Transformar suas rela&#231;&#245;es.</text>
+  <text x="72" y="410" fill="#2B2B2B" font-family="Georgia, serif" font-size="28" font-style="italic">Psicoterapia online em TCC para adultos</text>
+  <text x="72" y="578" fill="#FFFFFF" font-family="Segoe UI, sans-serif" font-size="22" font-weight="700">Beatriz Anast&#225;cio Gomes de Andrade &#183; CRP 04/84326</text>
+</svg>

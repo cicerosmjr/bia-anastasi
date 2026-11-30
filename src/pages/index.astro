@@ -1,0 +1,270 @@
+---
+import consulta from '../assets/bia-consulta.jpg';
+import hero from '../assets/bia-hero.jpg';
+import sobre from '../assets/bia-sobre.jpg';
+import Arc from '../components/Arc.astro';
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+import Mark from '../components/Mark.astro';
+import Portrait from '../components/Portrait.astro';
+import { homeJsonLd, serializeLd } from '../data/schema';
+import {
+  about,
+  areas,
+  bonds,
+  contact,
+  faqs,
+  heroCredential,
+  heroLead,
+  method,
+  online,
+  site,
+  time,
+  waLink,
+  whenToSeek,
+} from '../data/site';
+
+const whatsapp = waLink();
+const jsonLd = serializeLd(homeJsonLd());
+
+function delay(index: number) {
+  return String((index % 3) + 1);
+}
+
+function side(index: number) {
+  return index % 2 === 0 ? 'left' : 'right';
+}
+---
+
+<Base title={site.title} description={site.description} jsonLd={jsonLd}>
+  <section class="section section-sand hero" id="inicio">
+    <div class="wrap hero-grid">
+      <div data-reveal="up">
+        <p class="kicker">{site.area}</p>
+        <h1>Compreender suas emoções. <em>Transformar</em> suas relações.</h1>
+        <p class="measure">{heroLead}</p>
+        <Button href={whatsapp}>{site.cta}</Button>
+        <p class="credential">{heroCredential}</p>
+      </div>
+      <div class="hero-media" data-reveal="right" data-delay="2">
+        <div class="hero-frame" data-parallax>
+          <Portrait
+            src={hero}
+            alt="Retrato de Bia Anastasi, psicóloga, em luz natural e fundo de areia."
+            priority
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white" id="quando">
+    <div class="wrap">
+      <div class="measure" data-reveal="up">
+        <p class="kicker">Quando procurar</p>
+        <h2><Mark text={whenToSeek.title} word="situações" /></h2>
+        {whenToSeek.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <ul class="situation-list">
+        {
+          whenToSeek.situations.map((item, index) => (
+            <li class="situation" data-reveal={side(index)} data-delay={delay(index)}>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="close-block measure" data-reveal="fade">
+        <h3>{whenToSeek.closeTitle}</h3>
+        {whenToSeek.closeParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+        <Button href={whatsapp}>{site.cta}</Button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sand" id="psicoterapia">
+    <div class="wrap split method-intro">
+      <div data-reveal="left">
+        <p class="kicker">A psicoterapia</p>
+        <h2><Mark text={method.title} word="quatro mãos" /></h2>
+        {method.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <div data-reveal="right" data-delay="2">
+        <Portrait
+          src={consulta}
+          alt="Bia Anastasi junto à janela, com um caderno, em um ambiente calmo."
+          wide
+        />
+      </div>
+    </div>
+    <div class="wrap">
+      <ol class="step-list">
+        {
+          method.steps.map((step, index) => (
+            <li class="step" data-reveal="up" data-delay={delay(index)}>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="measure" data-reveal="fade">
+        <p class="italic-line">{method.emphasis}</p>
+        <p>{method.emphasisText}</p>
+      </div>
+      <div class="example measure" data-reveal="up">
+        <h3>{method.exampleTitle}</h3>
+        <p>{method.example}</p>
+        <p>{method.closing}</p>
+        <Button href={whatsapp}>{site.cta}</Button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white" id="areas">
+    <div class="wrap">
+      <div class="measure" data-reveal="up">
+        <p class="kicker">Áreas de atendimento</p>
+        <h2><Mark text={areas.title} word="padrões" /></h2>
+        <p>{areas.lead}</p>
+      </div>
+      <ul class="area-list">
+        {
+          areas.items.map((item, index) => (
+            <li
+              class:list={['area', 'highlight' in item && item.highlight && 'area-highlight']}
+              data-reveal={side(index)}
+              data-delay={delay(index)}
+            >
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="seal" data-reveal="fade">{areas.seal}</p>
+      <div data-reveal="up">
+        <Button href={whatsapp}>{site.cta}</Button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sand bonds" id="relacionamentos">
+    <div class="arc-field" data-parallax>
+      <Arc />
+    </div>
+    <div class="wrap">
+      <div class="measure" data-reveal="up">
+        <p class="kicker">Relacionamentos</p>
+        <h2>{bonds.title}</h2>
+        {bonds.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <div class="bond-list">
+        {
+          bonds.blocks.map((block, index) => (
+            <article class="bond measure" data-reveal={index % 2 === 0 ? 'left' : 'fade'} data-delay={delay(index)}>
+              {'quote' in block && <p class="italic-line">{block.quote}</p>}
+              {'title' in block && <h3>{block.title}</h3>}
+              {block.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            </article>
+          ))
+        }
+      </div>
+      <div class="measure" data-reveal="up">
+        <p class="italic-line">{bonds.close}</p>
+        <Button href={whatsapp}>{site.cta}</Button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white" id="sobre">
+    <div class="wrap split">
+      <div data-reveal="left">
+        <p class="kicker">Sobre</p>
+        <h2>{about.title}</h2>
+        {about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        <Button href={whatsapp}>{site.cta}</Button>
+      </div>
+      <div data-reveal="right" data-delay="2">
+        <Portrait src={sobre} alt="Bia Anastasi sentada à mesa, em um consultório com luz natural." />
+        <ul class="credential-list">
+          {about.credentials.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sand time" aria-labelledby="tempo-titulo">
+    <div class="wrap">
+      <div class="time-scene" data-parallax>
+        <Arc />
+      </div>
+      <div class="measure" data-reveal="fade">
+        <h2 id="tempo-titulo">{time.title}</h2>
+        {time.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        <p class="italic-line">{time.line}</p>
+        <p>{time.close}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sage" id="atendimento">
+    <div class="wrap">
+      <div class="measure" data-reveal="up">
+        <p class="kicker">Atendimento online</p>
+        <h2>{online.title}</h2>
+        <p>{online.lead}</p>
+      </div>
+      <ul class="online-list">
+        {
+          online.items.map((item, index) => (
+            <li class="online-item" data-reveal={side(index)} data-delay={delay(index)}>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <div data-reveal="fade">
+        <Button variant="light" href={whatsapp}>{site.cta}</Button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white" id="faq">
+    <div class="wrap">
+      <div class="measure" data-reveal="up">
+        <p class="kicker">Perguntas frequentes</p>
+        <h2>Dúvidas sobre a psicoterapia online</h2>
+      </div>
+      <div class="faq-list measure">
+        {
+          faqs.map((item, index) => (
+            <details class="faq-item" name="duvidas" data-reveal="up" data-delay={delay(index)}>
+              <summary>
+                <span>{item.question}</span>
+                <span class="faq-mark" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-a">
+                <div>
+                  <p>{item.answer}</p>
+                </div>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-sand contact" id="contato">
+    <div class="wrap measure" data-reveal="up">
+      <p class="kicker">Contato</p>
+      <h2><Mark text={contact.title} word="cuidar de si" /></h2>
+      {contact.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      <Button href={whatsapp}>{site.cta}</Button>
+      <p class="contact-note">{contact.note}</p>
+    </div>
+  </section>
+</Base>
