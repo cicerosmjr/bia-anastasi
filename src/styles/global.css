@@ -298,6 +298,7 @@ section[id] {
   padding: 0.85rem 1.4rem;
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
+  font-family: inherit;
   font-weight: 700;
   font-size: 1.05rem;
   line-height: 1.2;

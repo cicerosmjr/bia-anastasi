@@ -41,39 +41,39 @@ export const heroCredential = `${site.givenName}, Psicóloga, ${site.crp}`;
 export const whenToSeek = {
   title: 'Você reconhece alguma dessas situações?',
   paragraphs: [
-    'Você sente que está repetindo os mesmos conflitos, que suas emoções estão difíceis de administrar ou que, em algum momento, começou a deixar suas próprias necessidades em segundo plano?',
-    'Nem sempre é fácil identificar o momento de procurar ajuda psicológica. Às vezes, o sofrimento aparece de maneira evidente. Em outras, ele se manifesta em comportamentos que se repetem, relacionamentos desgastantes ou na sensação constante de que você precisa dar conta de tudo sem ajuda.',
+    'Você sente que está repetindo os mesmos **conflitos**, que suas **emoções** estão difíceis de administrar ou que, em algum momento, começou a deixar suas próprias **necessidades** em segundo plano?',
+    'Nem sempre é fácil identificar o momento de procurar **ajuda psicológica**. Às vezes, o sofrimento aparece de maneira evidente. Em outras, ele se manifesta em comportamentos que se repetem, **relacionamentos desgastantes** ou na sensação constante de que você precisa dar conta de tudo sem ajuda.',
   ],
   situations: [
     {
       title: 'Você sente que precisa escolher entre a relação e você mesmo?',
-      text: 'Manter um relacionamento e continuar sendo quem você é não precisam ser escolhas opostas. Quando parecem ser, vale compreender o que está por trás desse dilema.',
+      text: 'Manter um relacionamento e continuar sendo quem você é não precisam ser **escolhas opostas**. Quando parecem ser, vale compreender o que está por trás desse dilema.',
     },
     {
       title: 'Você sente que está sempre no limite.',
-      text: 'A ansiedade, as preocupações constantes, a autocobrança e a dificuldade para desacelerar parecem ocupar grande parte dos seus dias.',
+      text: 'A **ansiedade**, as preocupações constantes, a **autocobrança** e a dificuldade para desacelerar parecem ocupar grande parte dos seus dias.',
     },
     {
       title: 'Você tem dificuldade de estabelecer limites.',
-      text: 'Diz sim quando gostaria de dizer não, evita conflitos e, muitas vezes, deixa suas necessidades de lado para não decepcionar outras pessoas.',
+      text: 'Diz sim quando gostaria de **dizer não**, evita conflitos e, muitas vezes, deixa suas necessidades de lado para não decepcionar outras pessoas.',
     },
     {
       title: 'Seus relacionamentos parecem repetir os mesmos conflitos.',
-      text: 'As discussões mudam de assunto, mas a sensação é sempre parecida. Você tenta fazer diferente, porém acaba reagindo de maneiras que gostaria de compreender melhor.',
+      text: 'As discussões mudam de assunto, mas a sensação é sempre parecida. Você tenta fazer diferente, porém acaba reagindo de maneiras que gostaria de **compreender melhor**.',
     },
     {
       title: 'Você sente medo de abandono ou de rejeição.',
-      text: 'Pequenas mudanças no comportamento de alguém importante podem despertar insegurança, preocupação ou uma necessidade intensa de confirmação afetiva.',
+      text: 'Pequenas mudanças no comportamento de alguém importante podem despertar **insegurança**, preocupação ou uma necessidade intensa de **confirmação afetiva**.',
     },
     {
       title: 'Você está enfrentando uma perda ou mudança importante.',
-      text: 'O fim de um relacionamento, o luto, uma mudança de vida ou uma transição inesperada podem trazer sentimentos difíceis de elaborar.',
+      text: 'O fim de um relacionamento, o **luto**, uma mudança de vida ou uma transição inesperada podem trazer sentimentos difíceis de elaborar.',
     },
   ],
   closeTitle: 'Você não consegue compreender exatamente o que sente.',
   closeParagraphs: [
-    'Em alguns momentos, suas emoções parecem intensas demais. Em outros, pode surgir desânimo ou dificuldade de reconhecer o que você realmente deseja.',
-    'A psicoterapia não exige que você tenha todas as respostas ou saiba explicar perfeitamente o que está acontecendo. O processo pode começar justamente pela compreensão dessas experiências.',
+    'Em alguns momentos, suas emoções parecem **intensas demais**. Em outros, pode surgir desânimo ou dificuldade de reconhecer o que você realmente deseja.',
+    'A psicoterapia não exige que você tenha todas as respostas ou saiba explicar perfeitamente o que está acontecendo. O processo pode começar justamente pela **compreensão** dessas experiências.',
   ],
 };
 
@@ -204,12 +204,12 @@ export const bonds = {
 export const about = {
   title: 'Prazer, eu sou a Bia.',
   paragraphs: [
-    'Meu nome é Beatriz Anastácio Gomes de Andrade, mas profissionalmente escolhi ser conhecida como Bia Anastasi. Anastasi vem do grego anastasis, que significa levantar-se de novo. Para mim, é a ideia de recomeçar e ressignificar com o tempo.',
-    'Sou psicóloga, formada pela Universidade do Estado de Minas Gerais (UEMG), com pós-graduação em Terapia Cognitivo-Comportamental.',
-    'Meu interesse pela Psicologia sempre esteve relacionado à curiosidade sobre o comportamento humano e sobre a maneira como pensamos, sentimos e construímos nossas relações. Ao longo da minha formação e experiência clínica, desenvolvi um interesse especial pelos vínculos emocionais, pelos padrões que se repetem nos relacionamentos e pelas possibilidades de mudança que surgem quando começamos a compreender melhor a nós mesmos.',
-    'Acredito em uma psicoterapia que una acolhimento e conhecimento científico. Um processo em que exista espaço para falar, sentir, refletir e também desenvolver estratégias práticas para lidar com as dificuldades da vida.',
-    'Não acredito que o papel da psicóloga seja determinar as escolhas de quem a procura ou oferecer respostas prontas. Meu compromisso é construir, junto com você, um espaço de escuta e trabalho clínico que favoreça clareza, autoconhecimento e autonomia.',
-    'Atendo exclusivamente online, com referência profissional em Uberlândia, Minas Gerais.',
+    'Meu nome é Beatriz Anastácio Gomes de Andrade, mas profissionalmente escolhi ser conhecida como **Bia Anastasi**. Anastasi vem do grego anastasis, que significa **levantar-se de novo**. Para mim, é a ideia de recomeçar e ressignificar com o tempo.',
+    'Sou psicóloga, formada pela Universidade do Estado de Minas Gerais (UEMG), com pós-graduação em **Terapia Cognitivo-Comportamental**.',
+    'Meu interesse pela Psicologia sempre esteve relacionado à curiosidade sobre o comportamento humano e sobre a maneira como pensamos, sentimos e construímos nossas relações. Ao longo da minha formação e experiência clínica, desenvolvi um interesse especial pelos **vínculos emocionais**, pelos padrões que se repetem nos relacionamentos e pelas possibilidades de mudança que surgem quando começamos a compreender melhor a nós mesmos.',
+    'Acredito em uma psicoterapia que una **acolhimento** e **conhecimento científico**. Um processo em que exista espaço para falar, sentir, refletir e também desenvolver estratégias práticas para lidar com as dificuldades da vida.',
+    'Não acredito que o papel da psicóloga seja determinar as escolhas de quem a procura ou oferecer respostas prontas. Meu compromisso é construir, junto com você, um espaço de escuta e trabalho clínico que favoreça clareza, autoconhecimento e **autonomia**.',
+    'Atendo exclusivamente **online**, com referência profissional em Uberlândia, Minas Gerais.',
   ],
   credentials: [
     'Bia Anastasi',
@@ -322,20 +322,6 @@ export const faqs = [
   },
 ] as const;
 
-export const contact = {
-  title: 'Você não precisa esperar que tudo fique insustentável para cuidar de si.',
-  paragraphs: [
-    'Reconhecer que algo precisa de atenção já pode ser um passo importante. A psicoterapia oferece um espaço para compreender suas emoções, olhar para os seus vínculos com mais clareza e desenvolver recursos para lidar com os desafios da vida.',
-    'Não é necessário saber exatamente por onde começar. Podemos conversar sobre como funciona o atendimento e verificar se a psicoterapia que ofereço é adequada ao que você procura.',
-  ],
-  note: 'Atendimento psicológico exclusivamente online para adultos.',
-};
-
-export const footerNotes = [
-  'O conteúdo deste site tem finalidade informativa e não substitui avaliação psicológica individualizada. Os atendimentos são realizados conforme a avaliação profissional e as normas aplicáveis.',
-  'Este site não oferece serviço de urgência ou emergência. Em situações de risco imediato, procure a rede de urgência da sua localidade.',
-];
-
 export const knowsAbout = [
   'Terapia Cognitivo-Comportamental',
   'Psicoterapia online',
@@ -356,7 +342,7 @@ export const privacySections: {
   {
     title: 'Rascunho para revisão',
     paragraphs: [
-      'Este texto é um rascunho de política de privacidade, escrito para o site poder informar o tratamento de dados antes da revisão jurídica. Ele descreve apenas os canais que o site realmente oferece: WhatsApp, e-mail e Instagram. Não há formulário, cadastro, área de pacientes nem cookies de marketing nesta página.',
+      'Este texto é um rascunho de política de privacidade, escrito para o site poder informar o tratamento de dados antes da revisão jurídica. Ele descreve os canais que o site oferece: WhatsApp, e-mail, Instagram e o formulário de contato, que apenas abre uma conversa no WhatsApp. Não há cadastro, área de pacientes nem cookies de marketing nesta página. O formulário não grava os dados no site.',
     ],
   },
   {
@@ -369,12 +355,13 @@ export const privacySections: {
   {
     title: 'Quais dados podem ser recebidos',
     paragraphs: [
-      'O site não pede cadastro e não possui formulário. Os dados pessoais surgem quando você escolhe um canal de contato.',
+      'O site não pede cadastro. Os dados pessoais surgem quando você escolhe um canal de contato ou preenche o formulário, que monta a mensagem e abre o WhatsApp. Nada fica armazenado nesta página.',
     ],
     items: [
       'WhatsApp: o número de telefone da sua conta, o nome visível no aplicativo e o conteúdo da mensagem que você enviar.',
       'E-mail: o endereço usado por você, o nome que acompanhar a mensagem e o conteúdo do e-mail.',
       'Instagram: os dados do perfil e da mensagem, tratados na plataforma da Meta quando você entra em contato por lá.',
+      'Formulário de contato: nome, e-mail, telefone e o recado que você escrever. Esses dados só seguem se você enviar a mensagem pelo WhatsApp.',
     ],
     after: [
       'O site não solicita documentos, dados de saúde em formulário, nem dados de pagamento. Informações clínicas, quando existirem, são tratadas no contexto do atendimento psicológico e do sigilo profissional, fora desta página.',

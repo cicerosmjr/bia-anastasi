@@ -1,18 +1,21 @@
 ---
+import flores from '../assets/flores-marca.webp';
+import heroFlores from '../assets/hero-flores.webp';
 import consulta from '../assets/bia-consulta.jpg';
 import hero from '../assets/bia-hero.jpg';
+import monograma from '../assets/monograma-ba-alpha.webp';
 import sobre from '../assets/bia-sobre.jpg';
-import Arc from '../components/Arc.astro';
+import ContactForm from '../components/ContactForm.astro';
 import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
 import Mark from '../components/Mark.astro';
 import Portrait from '../components/Portrait.astro';
+import Rich from '../components/Rich.astro';
 import { homeJsonLd, serializeLd } from '../data/schema';
 import {
   about,
   areas,
   bonds,
-  contact,
   faqs,
   heroCredential,
   heroLead,
@@ -38,8 +41,17 @@ function side(index: number) {
 
 <Base title={site.title} description={site.description} jsonLd={jsonLd}>
   <section class="section section-sand hero" id="inicio">
+    <img
+      class="hero-flora"
+      src={heroFlores.src}
+      alt=""
+      width={heroFlores.width}
+      height={heroFlores.height}
+      aria-hidden="true"
+      decoding="async"
+    />
     <div class="wrap hero-grid">
-      <div data-reveal="up">
+      <div class="hero-copy" data-reveal="up">
         <p class="kicker">{site.area}</p>
         <h1>Compreender suas emoções. <em>Transformar</em> suas relações.</h1>
         <p class="measure">{heroLead}</p>
@@ -60,24 +72,35 @@ function side(index: number) {
 
   <section class="section section-white" id="quando">
     <div class="wrap">
-      <div class="measure" data-reveal="up">
-        <p class="kicker">Quando procurar</p>
-        <h2><Mark text={whenToSeek.title} word="situações" /></h2>
-        {whenToSeek.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      <div class="quando-head">
+        <div class="quando-mark" data-reveal="fade" aria-hidden="true">
+          <img
+            src={monograma.src}
+            alt=""
+            width={monograma.width}
+            height={monograma.height}
+            decoding="async"
+          />
+        </div>
+        <div class="quando-copy" data-reveal="up">
+          <p class="kicker">Quando procurar</p>
+          <h2><Mark text={whenToSeek.title} word="situações" /></h2>
+          {whenToSeek.paragraphs.map((paragraph) => <p><Rich text={paragraph} /></p>)}
+        </div>
       </div>
       <ul class="situation-list">
         {
           whenToSeek.situations.map((item, index) => (
             <li class="situation" data-reveal={side(index)} data-delay={delay(index)}>
               <h3>{item.title}</h3>
-              <p>{item.text}</p>
+              <p><Rich text={item.text} /></p>
             </li>
           ))
         }
       </ul>
       <div class="close-block measure" data-reveal="fade">
         <h3>{whenToSeek.closeTitle}</h3>
-        {whenToSeek.closeParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+        {whenToSeek.closeParagraphs.map((paragraph) => <p><Rich text={paragraph} /></p>)}
         <Button href={whatsapp}>{site.cta}</Button>
       </div>
     </div>
@@ -109,15 +132,26 @@ function side(index: number) {
           ))
         }
       </ol>
-      <div class="measure" data-reveal="fade">
-        <p class="italic-line">{method.emphasis}</p>
-        <p>{method.emphasisText}</p>
-      </div>
-      <div class="example measure" data-reveal="up">
-        <h3>{method.exampleTitle}</h3>
-        <p>{method.example}</p>
-        <p>{method.closing}</p>
-        <Button href={whatsapp}>{site.cta}</Button>
+      <div class="method-close">
+        <img
+          class="method-flora"
+          src={flores.src}
+          alt=""
+          width={flores.width}
+          height={flores.height}
+          aria-hidden="true"
+          decoding="async"
+        />
+        <div class="measure" data-reveal="fade">
+          <p class="italic-line">{method.emphasis}</p>
+          <p>{method.emphasisText}</p>
+        </div>
+        <div class="example measure" data-reveal="up">
+          <h3>{method.exampleTitle}</h3>
+          <p>{method.example}</p>
+          <p>{method.closing}</p>
+          <Button href={whatsapp}>{site.cta}</Button>
+        </div>
       </div>
     </div>
   </section>
@@ -151,9 +185,15 @@ function side(index: number) {
   </section>
 
   <section class="section section-sand bonds" id="relacionamentos">
-    <div class="arc-field" data-parallax>
-      <Arc />
-    </div>
+    <img
+      class="bonds-mark"
+      src={monograma.src}
+      alt=""
+      width={monograma.width}
+      height={monograma.height}
+      aria-hidden="true"
+      decoding="async"
+    />
     <div class="wrap">
       <div class="measure" data-reveal="up">
         <p class="kicker">Relacionamentos</p>
@@ -183,13 +223,19 @@ function side(index: number) {
       <div data-reveal="left">
         <p class="kicker">Sobre</p>
         <h2>{about.title}</h2>
-        {about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        {about.paragraphs.map((paragraph) => (
+          <p>
+            <Rich text={paragraph} />
+          </p>
+        ))}
         <Button href={whatsapp}>{site.cta}</Button>
       </div>
       <div data-reveal="right" data-delay="2">
         <Portrait src={sobre} alt="Bia Anastasi sentada à mesa, em um consultório com luz natural." />
         <ul class="credential-list">
-          {about.credentials.map((item) => <li>{item}</li>)}
+          {about.credentials.map((item, index) => (
+            <li class={index === 0 ? 'credential-name' : undefined}>{item}</li>
+          ))}
         </ul>
       </div>
     </div>
@@ -197,8 +243,14 @@ function side(index: number) {
 
   <section class="section section-sand time" aria-labelledby="tempo-titulo">
     <div class="wrap">
-      <div class="time-scene" data-parallax>
-        <Arc />
+      <div class="time-mark" data-reveal="fade">
+        <p class="time-brand">{site.name}</p>
+        <p class="time-area">
+          <span class="logo-rule" aria-hidden="true"></span>
+          {site.area}
+          <span class="logo-rule" aria-hidden="true"></span>
+        </p>
+        <p class="time-sign">{site.line}</p>
       </div>
       <div class="measure" data-reveal="fade">
         <h2 id="tempo-titulo">{time.title}</h2>
@@ -258,13 +310,19 @@ function side(index: number) {
     </div>
   </section>
 
-  <section class="section section-sand contact" id="contato">
-    <div class="wrap measure" data-reveal="up">
-      <p class="kicker">Contato</p>
-      <h2><Mark text={contact.title} word="cuidar de si" /></h2>
-      {contact.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-      <Button href={whatsapp}>{site.cta}</Button>
-      <p class="contact-note">{contact.note}</p>
+  <section class="section section-sand contact" id="contato" aria-labelledby="contato-titulo">
+    <div class="wrap contact-layout">
+      <div data-reveal="up">
+        <p class="kicker">Contato</p>
+        <h2 id="contato-titulo">Fale com a Bia Anastasi</h2>
+        <p>Atendimento psicológico exclusivamente online para adultos.</p>
+        <p class="contact-channels">
+          <a href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp: {site.phoneDisplay}</a>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a href={site.instagram} rel="me noopener noreferrer" target="_blank">Instagram {site.instagramHandle}</a>
+        </p>
+      </div>
+      <ContactForm />
     </div>
   </section>
 </Base>
