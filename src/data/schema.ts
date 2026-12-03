@@ -27,7 +27,7 @@ const person = {
   telephone: site.phoneE164,
   address,
   knowsAbout: [...knowsAbout],
-  sameAs: [site.instagram],
+  sameAs: [site.instagram, site.tiktok],
   alumniOf: {
     '@type': 'CollegeOrUniversity',
     name: 'Universidade do Estado de Minas Gerais',
@@ -75,7 +75,7 @@ const practice = {
   ],
   founder: { '@id': personId },
   employee: { '@id': personId },
-  sameAs: [site.instagram],
+  sameAs: [site.instagram, site.tiktok],
 };
 
 export function homeJsonLd() {
@@ -182,6 +182,7 @@ export function llmsTxt() {
     `- WhatsApp: ${site.phoneDisplay} (${waLink()})`,
     `- E-mail: ${site.email}`,
     `- Instagram: ${site.instagram}`,
+    `- TikTok: ${site.tiktok}`,
     `- Mensagem sugerida: ${site.message}`,
     '- O formulário de contato abre uma conversa no WhatsApp e não grava os dados no site. O agendamento segue pelo WhatsApp, com confirmação por Pix antecipado.',
     '- O site não é serviço de urgência ou emergência.',

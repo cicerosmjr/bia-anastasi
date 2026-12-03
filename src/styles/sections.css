@@ -477,6 +477,41 @@
   text-decoration: none;
 }
 
+.contact-social {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: var(--space-4);
+}
+
+.contact-social a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  color: white;
+  box-shadow: none;
+}
+
+.contact-instagram {
+  background: radial-gradient(circle at 28% 115%, #fccc63 0%, #f77737 22%, #e1306c 48%, #c13584 70%, #833ab4 100%);
+}
+
+.contact-tiktok {
+  background: #111;
+}
+
+.contact-social a:hover {
+  color: white;
+  filter: brightness(1.06);
+}
+
+.contact-social svg {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+
 .form-card {
   padding: var(--space-6);
   border: 1px solid color-mix(in srgb, var(--gold) 34%, transparent);

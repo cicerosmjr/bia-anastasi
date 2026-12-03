@@ -19,6 +19,8 @@ export const site = {
   whatsappNumber: '5534999814153',
   instagram: 'https://www.instagram.com/bianastasi/',
   instagramHandle: '@bianastasi',
+  tiktok: 'https://www.tiktok.com/@bianastasi',
+  tiktokHandle: '@bianastasi',
   city: 'Uberlândia',
   region: 'MG',
   regionName: 'Minas Gerais',
@@ -342,7 +344,7 @@ export const privacySections: {
   {
     title: 'Rascunho para revisão',
     paragraphs: [
-      'Este texto é um rascunho de política de privacidade, escrito para o site poder informar o tratamento de dados antes da revisão jurídica. Ele descreve os canais que o site oferece: WhatsApp, e-mail, Instagram e o formulário de contato, que apenas abre uma conversa no WhatsApp. Não há cadastro, área de pacientes nem cookies de marketing nesta página. O formulário não grava os dados no site.',
+      'Este texto é um rascunho de política de privacidade, escrito para o site poder informar o tratamento de dados antes da revisão jurídica. Ele descreve os canais que o site oferece: WhatsApp, e-mail, Instagram, TikTok e o formulário de contato, que apenas abre uma conversa no WhatsApp. Não há cadastro, área de pacientes nem cookies de marketing nesta página. O formulário não grava os dados no site.',
     ],
   },
   {
@@ -361,6 +363,7 @@ export const privacySections: {
       'WhatsApp: o número de telefone da sua conta, o nome visível no aplicativo e o conteúdo da mensagem que você enviar.',
       'E-mail: o endereço usado por você, o nome que acompanhar a mensagem e o conteúdo do e-mail.',
       'Instagram: os dados do perfil e da mensagem, tratados na plataforma da Meta quando você entra em contato por lá.',
+      'TikTok: os dados do perfil e da mensagem, tratados na plataforma da ByteDance quando você entra em contato por lá.',
       'Formulário de contato: nome, e-mail, telefone e o recado que você escrever. Esses dados só seguem se você enviar a mensagem pelo WhatsApp.',
     ],
     after: [
