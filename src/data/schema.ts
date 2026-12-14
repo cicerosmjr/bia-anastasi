@@ -1,4 +1,4 @@
-import hero from '../assets/bia-hero.jpg';
+import hero from '../assets/foto-1.jpg';
 import { about, areas, faqs, knowsAbout, online, site, waLink } from './site';
 
 const portraitUrl = new URL(hero.src, site.url).href;
@@ -172,7 +172,7 @@ export function llmsTxt() {
     '',
     `> ${site.description}`,
     '',
-    `${site.givenName}, psicóloga, ${site.crp}, atende com o nome profissional ${site.name}. ${about.paragraphs[1].replaceAll('**', '')} O atendimento é individual, exclusivamente online, por Google Meet, em português, para adultos de 18 a 45 anos no Brasil e brasileiros no exterior. Referência profissional: ${site.city}, ${site.regionName}.`,
+    `${site.givenName}, psicóloga, ${site.crp}, atende com o nome profissional ${site.name}. ${about.paragraphs[1].replaceAll('**', '')} O atendimento é individual, exclusivamente online, por Google Meet, em português, para adultos de 18 a 45 anos no Brasil e brasileiros no exterior. O atendimento internacional é regulamentado pelo CFP e segue as normas e a legislação brasileira. Referência profissional: ${site.city}, ${site.regionName}.`,
     '',
     `Frase principal: ${site.phrase}`,
     `Assinatura: ${site.line}`,
