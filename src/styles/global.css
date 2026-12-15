@@ -30,7 +30,7 @@
   --text-sm: 0.875rem;
   --text-body: 1.125rem;
   --text-h3: 1.5rem;
-  --text-h2: clamp(2rem, 1.45rem + 1.5vw, 2.25rem);
+  --text-h2: clamp(2.35rem, 1.7rem + 2vw, 3.1rem);
   --text-display: clamp(2.5rem, 1.4rem + 3vw, 3.5rem);
   color-scheme: light;
 }
@@ -78,6 +78,12 @@ strong {
   font-weight: 700;
 }
 
+em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--sage);
+}
+
 h1,
 h2,
 h3,
@@ -103,17 +109,12 @@ h1 {
   line-height: 1.08;
 }
 
-h1 em,
-h2 em {
-  font-style: italic;
-  font-weight: 500;
-  color: var(--sage);
-}
 
 h2 {
   margin-bottom: var(--space-5);
   color: var(--ink);
   font-size: var(--text-h2);
+  font-weight: 700;
   line-height: 1.15;
 }
 

@@ -36,8 +36,8 @@ export function waLink(message: string = site.message) {
 }
 
 export const heroParagraphs = [
-  'Psicoterapia online para adultos, com abordagem em Terapia Cognitivo-Comportamental (TCC).',
-  'Um espaço de acolhimento e escuta para compreender suas emoções, reconhecer padrões de comportamento e desenvolver autonomia para lidar com os desafios da vida e dos relacionamentos.',
+  'Psicoterapia **online** para adultos, com abordagem em **Terapia Cognitivo-Comportamental (TCC)**.',
+  'Um espaço de **acolhimento** e escuta para compreender suas emoções, reconhecer padrões de comportamento e desenvolver **autonomia** para lidar com os desafios da vida e dos relacionamentos.',
 ] as const;
 
 export const heroCredential = `${site.givenName} | ${site.jobTitle} | ${site.crp}`;
@@ -50,27 +50,27 @@ export const whenToSeek = {
   situations: [
     {
       title: '**Ansiedade** e sobrecarga emocional',
-      text: 'Preocupações constantes, pensamentos acelerados e a sensação de estar sempre no limite.',
+      text: '**Preocupações constantes**, pensamentos acelerados e a sensação de estar sempre **no limite**.',
     },
     {
       title: 'Dificuldade em estabelecer **limites**',
-      text: 'Você prioriza as necessidades dos outros e sente dificuldade para expressar as suas.',
+      text: 'Você prioriza as **necessidades dos outros** e sente dificuldade para **expressar as suas**.',
     },
     {
       title: 'Conflitos nos **relacionamentos**',
-      text: 'Discussões recorrentes, insegurança afetiva e padrões que parecem se repetir.',
+      text: '**Discussões recorrentes**, insegurança afetiva e **padrões** que parecem se repetir.',
     },
     {
       title: 'Medo do **abandono** e da rejeição',
-      text: 'A possibilidade de perder alguém desperta ansiedade, insegurança ou necessidade constante de confirmação.',
+      text: 'A possibilidade de **perder alguém** desperta ansiedade, insegurança ou necessidade constante de **confirmação**.',
     },
     {
       title: '**Luto** e mudanças de vida',
-      text: 'Perdas, separações e transições que exigem adaptação emocional.',
+      text: '**Perdas**, separações e transições que exigem **adaptação emocional**.',
     },
     {
       title: 'Dificuldade em compreender suas **emoções**',
-      text: 'Sentimentos intensos, desânimo ou dúvidas sobre o que deseja para si.',
+      text: '**Sentimentos intensos**, desânimo ou dúvidas sobre o que **deseja para si**.',
     },
   ],
   close:
@@ -81,25 +81,25 @@ export const whenToSeek = {
 export const method = {
   title: 'Acolhimento, clareza e um caminho construído a quatro mãos.',
   paragraphs: [
-    'Minha abordagem principal é a Terapia Cognitivo-Comportamental (TCC), que trabalha a relação entre pensamentos, emoções e comportamentos.',
-    'O processo terapêutico é colaborativo e considera as necessidades de cada pessoa.',
+    'Minha abordagem principal é a **Terapia Cognitivo-Comportamental (TCC)**, que trabalha a relação entre **pensamentos**, **emoções** e **comportamentos**.',
+    'O processo terapêutico é **colaborativo** e considera as **necessidades** de cada pessoa.',
   ],
   steps: [
     {
       title: 'Escuta e acolhimento',
-      text: 'Compreendemos sua história, suas dificuldades e o que motivou a busca pela psicoterapia.',
+      text: 'Compreendemos sua **história**, suas dificuldades e o que motivou a busca pela psicoterapia.',
     },
     {
       title: 'Identificação de padrões',
-      text: 'Investigamos pensamentos, emoções e comportamentos que podem estar relacionados ao sofrimento.',
+      text: 'Investigamos **pensamentos**, emoções e **comportamentos** que podem estar relacionados ao sofrimento.',
     },
     {
       title: 'Desenvolvimento de habilidades',
-      text: 'Trabalhamos estratégias para lidar com emoções, conflitos, limites e situações difíceis. Recursos de mindfulness e regulação emocional podem ser utilizados conforme a necessidade clínica.',
+      text: 'Trabalhamos estratégias para lidar com emoções, conflitos, **limites** e situações difíceis. Recursos de **mindfulness** e regulação emocional podem ser utilizados conforme a necessidade clínica.',
     },
     {
       title: 'Autonomia no cotidiano',
-      text: 'O objetivo é favorecer a construção de recursos que possam ser utilizados também fora das sessões.',
+      text: 'O objetivo é favorecer a construção de **recursos** que possam ser utilizados também fora das sessões.',
     },
   ],
 };
@@ -109,29 +109,29 @@ export const areas = {
   lead: 'A psicoterapia individual oferece um espaço de escuta, reflexão e trabalho clínico voltado às dificuldades, necessidades e objetivos de cada pessoa. Na minha atuação, alguns dos principais temas trabalhados são:',
   items: [
     {
-      title: 'Ansiedade e dificuldades emocionais',
-      text: 'Preocupações recorrentes, pensamentos difíceis de interromper, autocobrança, insegurança e dificuldade para lidar com situações que despertam ansiedade.',
+      title: '**Ansiedade** e dificuldades emocionais',
+      text: '**Preocupações recorrentes**, pensamentos difíceis de interromper, **autocobrança**, insegurança e dificuldade para lidar com situações que despertam ansiedade.',
     },
     {
-      title: 'Depressão, desânimo e autoestima',
-      text: 'Tristeza que se prolonga, falta de interesse pelas coisas, autocrítica e dificuldade de se valorizar. O acompanhamento psicológico considera a experiência individual e pode integrar outros cuidados de saúde quando necessário.',
+      title: '**Depressão**, desânimo e autoestima',
+      text: '**Tristeza** que se prolonga, falta de interesse pelas coisas, **autocrítica** e dificuldade de se valorizar. O acompanhamento psicológico considera a experiência individual e pode integrar outros cuidados de saúde quando necessário.',
     },
     {
-      title: 'Relacionamentos e conflitos afetivos',
-      text: 'Dificuldades de comunicação, insegurança emocional, conflitos recorrentes, desgaste nos vínculos e dúvidas sobre a continuidade de relacionamentos e dúvidas sobre dinâmicas narcisistas.',
+      title: '**Relacionamentos** e conflitos afetivos',
+      text: 'Dificuldades de **comunicação**, insegurança emocional, **conflitos recorrentes**, desgaste nos vínculos e dúvidas sobre a continuidade de relacionamentos e dúvidas sobre dinâmicas narcisistas.',
       highlight: true,
     },
     {
-      title: 'Apego, medo do abandono e dependência emocional',
-      text: 'Medo intenso de rejeição, necessidade constante de validação, dificuldade de lidar com a solidão e comportamentos que podem comprometer a sua individualidade nos relacionamentos.',
+      title: 'Apego, medo do **abandono** e dependência emocional',
+      text: '**Medo intenso de rejeição**, necessidade constante de validação, dificuldade de lidar com a **solidão** e comportamentos que podem comprometer a sua individualidade nos relacionamentos.',
     },
     {
-      title: 'Regulação emocional e conflitos internos',
-      text: 'A psicoterapia pode ajudar a reconhecer gatilhos emocionais, compreender respostas habituais e desenvolver habilidades de manejo emocional.',
+      title: '**Regulação emocional** e conflitos internos',
+      text: 'A psicoterapia pode ajudar a reconhecer **gatilhos emocionais**, compreender respostas habituais e desenvolver **habilidades de manejo emocional**.',
     },
     {
-      title: 'Luto, desapego e transições de vida',
-      text: 'Perdas, separações, mudanças de rotina, encerramento de ciclos e momentos em que a vida já não corresponde ao que você imaginava. Essas experiências podem exigir tempo, acolhimento e espaço para construir novos significados.',
+      title: '**Luto**, desapego e transições de vida',
+      text: '**Perdas**, separações, mudanças de rotina, encerramento de ciclos e momentos em que a vida já não corresponde ao que você imaginava. Essas experiências podem exigir tempo, **acolhimento** e espaço para construir novos significados.',
     },
   ],
 };
@@ -139,16 +139,16 @@ export const areas = {
 export const bonds = {
   title: 'É possível construir vínculos sem deixar de ser você.',
   paragraphs: [
-    'Você já percebeu que, em alguns relacionamentos, acaba deixando suas necessidades de lado por medo de conflitos, rejeição ou abandono?',
-    'A forma como construímos vínculos pode influenciar nossas emoções, escolhas e comportamentos.',
-    'Na psicoterapia, podemos trabalhar questões como apego inseguro, dependência emocional, dificuldades de comunicação e padrões relacionais que se repetem.',
-    'Também é possível compreender dinâmicas emocionalmente desgastantes, inclusive aquelas que despertam dúvidas sobre comportamentos narcisistas. Algumas dinâmicas relacionais envolvem traços narcisistas, e entender o padrão ajuda a definir limites, sem recorrer a diagnósticos ou rótulos precipitados.',
+    'Você já percebeu que, em alguns relacionamentos, acaba deixando suas **necessidades** de lado por medo de **conflitos**, rejeição ou **abandono**?',
+    'A forma como construímos **vínculos** pode influenciar nossas emoções, escolhas e comportamentos.',
+    'Na psicoterapia, podemos trabalhar questões como **apego inseguro**, **dependência emocional**, dificuldades de comunicação e **padrões relacionais** que se repetem.',
+    'Também é possível compreender dinâmicas emocionalmente desgastantes, inclusive aquelas que despertam dúvidas sobre comportamentos **narcisistas**. Algumas dinâmicas relacionais envolvem traços narcisistas, e entender o padrão ajuda a definir **limites**, sem recorrer a diagnósticos ou rótulos precipitados.',
   ],
   card: {
     quote: 'Desapegar nem sempre significa ir embora.',
     paragraphs: [
-      'Às vezes, significa aprender a estabelecer limites, reconhecer suas necessidades e preservar sua individualidade dentro de uma relação.',
-      'A psicoterapia não decide se você deve permanecer ou partir. Ela oferece recursos para que suas decisões sejam construídas com mais clareza e autonomia.',
+      'Às vezes, significa aprender a estabelecer **limites**, reconhecer suas **necessidades** e preservar sua **individualidade** dentro de uma relação.',
+      'A psicoterapia não decide se você deve permanecer ou partir. Ela oferece recursos para que suas decisões sejam construídas com mais **clareza** e **autonomia**.',
     ],
   },
   close: 'Autonomia para se vincular.',
@@ -159,11 +159,13 @@ export const about = {
   title: 'Prazer, eu sou a Bia.',
   paragraphs: [
     'Meu nome é Beatriz Anastácio Gomes de Andrade, mas escolhi ser conhecida profissionalmente como **Bia Anastasi**. Anastasi vem do grego anastasis, que significa **levantar-se de novo**. Para mim, é a ideia de recomeçar e ressignificar com o tempo.',
-    'Sou psicóloga, formada pela Universidade do Estado de Minas Gerais (UEMG), com pós-graduação em **Terapia Cognitivo-Comportamental**.',
+    'Sou psicóloga, formada pela Universidade do Estado de Minas Gerais (UEMG), com pós-graduação em **Terapia Cognitivo-Comportamental**. Atendo **online em todo o Brasil** e brasileiros no exterior, com referência profissional em Uberlândia.',
     'Tenho especial interesse pela compreensão das **emoções**, dos vínculos humanos e dos padrões que influenciam a maneira como nos relacionamos.',
     'Acredito em uma psicoterapia que una **acolhimento**, conhecimento científico e estratégias práticas, respeitando a individualidade de cada pessoa.',
-    'Meu papel não é oferecer respostas prontas, mas construir com você um espaço de escuta, reflexão e desenvolvimento da **autonomia**.',
   ],
+  quote:
+    'Meu papel não é oferecer respostas prontas, mas construir com você um espaço de escuta, reflexão e desenvolvimento da autonomia.',
+  quoteAuthor: 'Bia Anastasi',
   credentials: [
     'Bia Anastasi',
     'Beatriz Anastácio Gomes de Andrade',
@@ -177,37 +179,37 @@ export const about = {
 export const time = {
   title: 'Nem toda mudança acontece de uma vez.',
   paragraphs: [
-    'Às vezes, transformar é reconhecer um padrão, compreender uma emoção ou aprender a fazer uma escolha diferente.',
-    'A psicoterapia respeita o seu tempo e oferece espaço para construir novas perspectivas.',
+    'Às vezes, **transformar** é reconhecer um **padrão**, compreender uma **emoção** ou aprender a fazer uma **escolha** diferente.',
+    'A psicoterapia respeita o seu **tempo** e oferece espaço para construir novas **perspectivas**.',
   ],
   line: 'O tempo também transforma.',
-  close: 'Cada processo tem sua história. Cada pessoa, seu ritmo.',
+  close: 'Cada processo tem sua **história**. Cada pessoa, seu **ritmo**.',
 };
 
 export const online = {
   title: 'Um espaço de cuidado, onde você estiver.',
-  lead: 'Os atendimentos são realizados exclusivamente online, por videochamada, com privacidade e acompanhamento individualizado.',
+  lead: 'Os atendimentos são realizados exclusivamente **online**, por videochamada, com **privacidade** e acompanhamento individualizado.',
   cta: 'Solicitar informações pelo WhatsApp',
   items: [
     {
       icon: 'message',
       title: 'Para quem?',
-      text: 'Adultos de 18 a 45 anos. Atendo em português, em todo o Brasil e também brasileiros que moram no exterior. O atendimento internacional é regulamentado pelo CFP e segue as normas e a legislação brasileira.',
+      text: 'Adultos de **18 a 45 anos**. Atendo em português, em todo o Brasil e também brasileiros que moram no exterior. O atendimento internacional é regulamentado pelo **CFP** e segue as normas e a legislação brasileira.',
     },
     {
       icon: 'camera',
       title: 'Como acontecem as sessões?',
-      text: 'Por Google Meet, em horários previamente agendados.',
+      text: 'Por **Google Meet**, em horários previamente agendados.',
     },
     {
       icon: 'calendar',
       title: 'Como agendar e confirmar?',
-      text: 'O primeiro contato é pelo WhatsApp, onde são informados valores, disponibilidade e condições. A confirmação é feita mediante pagamento antecipado por Pix, e as regras de cancelamento e remarcação são apresentadas antes da contratação.',
+      text: 'O primeiro contato é pelo **WhatsApp**, onde são informados valores, disponibilidade e condições. A confirmação é feita mediante pagamento antecipado por **Pix**.',
     },
     {
       icon: 'clock',
       title: 'Plantão psicológico',
-      text: 'Disponível para pacientes que já estão em acompanhamento, conforme avaliação e disponibilidade. Não substitui serviços de emergência.',
+      text: 'Disponível para pacientes que já estão em acompanhamento, conforme **avaliação** e disponibilidade. Não substitui serviços de emergência.',
     },
   ],
 } as const;

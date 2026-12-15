@@ -9,6 +9,6 @@ const parts = text.split(/(\*\*[^*]+\*\*)/g);
 
 {
   parts.map((part) =>
-    part.startsWith('**') ? <strong>{part.slice(2, -2)}</strong> : part,
+    part.startsWith('**') ? <em>{part.slice(2, -2)}</em> : part,
   )
 }

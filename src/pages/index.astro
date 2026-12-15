@@ -1,4 +1,5 @@
 ---
+import bondsPattern from '../assets/bonds-pattern.jpg';
 import flores from '../assets/flores-marca.webp';
 import foto1 from '../assets/foto-1.jpg';
 import foto2 from '../assets/foto-2.jpg';
@@ -58,14 +59,11 @@ function indexLabel(index: number) {
       decoding="async"
     />
     <div class="wrap hero-grid">
-      <div class="hero-copy" data-reveal="up">
-        <p class="kicker">{site.area}</p>
-        <h1>Compreender suas emoções. <em>Transformar</em> suas relações.</h1>
-        {heroParagraphs.map((paragraph) => <p class="measure">{paragraph}</p>)}
-        <Button href={whatsapp}>{site.cta}</Button>
-        <p class="credential">{heroCredential}</p>
-      </div>
-      <div class="hero-media" data-reveal="right" data-delay="2">
+      <div class="hero-media" data-reveal="left">
+        <div class="hero-stack" aria-hidden="true">
+          <img class="hero-ghost hero-ghost-a" src={foto1.src} alt="" width={foto1.width} height={foto1.height} decoding="async" />
+          <img class="hero-ghost hero-ghost-b" src={foto1.src} alt="" width={foto1.width} height={foto1.height} decoding="async" />
+        </div>
         <div class="hero-frame" data-parallax>
           <Portrait
             src={foto1}
@@ -73,6 +71,17 @@ function indexLabel(index: number) {
             priority
           />
         </div>
+      </div>
+      <div class="hero-copy" data-reveal="up" data-delay="2">
+        <p class="kicker">{site.area}</p>
+        <h1>
+          Compreender suas <em>emoções</em>. <em>Transformar</em> suas relações.
+        </h1>
+        {heroParagraphs.map((paragraph) => <p><Rich text={paragraph} /></p>)}
+        <div class="hero-actions">
+          <Button href={whatsapp}>{site.cta}</Button>
+        </div>
+        <p class="credential">{heroCredential}</p>
       </div>
     </div>
   </section>
@@ -91,7 +100,7 @@ function indexLabel(index: number) {
         </div>
         <div class="quando-copy" data-reveal="up">
           <p class="kicker">Quando procurar</p>
-          <h2><Mark text={whenToSeek.title} word="situações" /></h2>
+          <h2><Mark text={whenToSeek.title} word="dessas situações" /></h2>
           {whenToSeek.paragraphs.map((paragraph) => <p><Rich text={paragraph} /></p>)}
         </div>
       </div>
@@ -101,7 +110,7 @@ function indexLabel(index: number) {
             <li class="situation card" data-reveal={side(index)} data-delay={delay(index)}>
               <span class="card-index">{indexLabel(index)}</span>
               <h3><Rich text={item.title} /></h3>
-              <p>{item.text}</p>
+              <p><Rich text={item.text} /></p>
             </li>
           ))
         }
@@ -113,11 +122,11 @@ function indexLabel(index: number) {
     </div>
   </section>
 
-  <section class="section section-sand" id="areas">
+  <section class="section section-sage" id="areas">
     <div class="wrap">
       <div class="measure" data-reveal="up">
         <p class="kicker">Áreas de atendimento</p>
-        <h2><Mark text={areas.title} word="emocional" /></h2>
+        <h2><Mark text={areas.title} word="saúde emocional" /></h2>
         <p>{areas.lead}</p>
       </div>
       <ul class="area-list">
@@ -128,29 +137,33 @@ function indexLabel(index: number) {
               data-reveal={side(index)}
               data-delay={delay(index)}
             >
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
+              <h3><Rich text={item.title} /></h3>
+              <p><Rich text={item.text} /></p>
             </li>
           ))
         }
       </ul>
       <div data-reveal="up">
-        <Button href={whatsapp}>{site.cta}</Button>
+        <Button href={whatsapp} variant="light">{site.cta}</Button>
       </div>
     </div>
   </section>
 
-  <section class="section section-white bonds" id="relacionamentos">
+  <section
+    class="section bonds"
+    id="relacionamentos"
+    style={`--bonds-pattern: url(${bondsPattern.src})`}
+  >
     <div class="wrap">
       <div class="bonds-layout">
         <div data-reveal="up">
           <p class="kicker">Relacionamentos</p>
-          <h2>{bonds.title}</h2>
-          {bonds.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          <h2><Mark text={bonds.title} word="ser você" /></h2>
+          {bonds.paragraphs.map((paragraph) => <p><Rich text={paragraph} /></p>)}
         </div>
         <aside class="bond-card card" data-reveal="left" data-delay="2">
           <p class="italic-line">{bonds.card.quote}</p>
-          {bonds.card.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          {bonds.card.paragraphs.map((paragraph) => <p><Rich text={paragraph} /></p>)}
         </aside>
       </div>
       <div class="bonds-close" data-reveal="up">
@@ -160,12 +173,12 @@ function indexLabel(index: number) {
     </div>
   </section>
 
-  <section class="section section-sand" id="psicoterapia">
+  <section class="section section-rose" id="psicoterapia">
     <div class="wrap split method-intro">
       <div data-reveal="left">
         <p class="kicker">A psicoterapia</p>
         <h2><Mark text={method.title} word="quatro mãos" /></h2>
-        {method.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        {method.paragraphs.map((paragraph) => <p><Rich text={paragraph} /></p>)}
       </div>
       <div data-reveal="right" data-delay="2">
         <Portrait
@@ -187,10 +200,15 @@ function indexLabel(index: number) {
       <ol class="step-list">
         {
           method.steps.map((step, index) => (
-            <li class:list={['step', 'card', index === method.steps.length - 1 && 'step-last']} data-reveal="up" data-delay={delay(index)}>
+            <li
+              class:list={['step', 'card', index === method.steps.length - 1 && 'step-last']}
+              data-reveal="up"
+              data-delay={String(index + 1)}
+              style={`--step-i: ${index}`}
+            >
               <span class="card-index">{indexLabel(index)}</span>
               <h3>{step.title}</h3>
-              <p>{step.text}</p>
+              <p><Rich text={step.text} /></p>
             </li>
           ))
         }
@@ -198,20 +216,24 @@ function indexLabel(index: number) {
     </div>
   </section>
 
-  <section class="section section-white" id="sobre">
-    <div class="wrap split">
-      <div data-reveal="left">
+  <section class="section section-sand" id="sobre">
+    <div class="wrap sobre-layout">
+      <div class="sobre-copy" data-reveal="left">
         <p class="kicker">Sobre</p>
-        <h2>{about.title}</h2>
+        <h2><Mark text={about.title} word="eu sou a Bia" /></h2>
         {about.paragraphs.map((paragraph) => (
           <p>
             <Rich text={paragraph} />
           </p>
         ))}
+        <blockquote class="sobre-quote">
+          <p>{about.quote}</p>
+          <cite>— {about.quoteAuthor}</cite>
+        </blockquote>
         <Button href={whatsapp}>{site.cta}</Button>
       </div>
       <div class="sobre-media" data-reveal="right" data-delay="2">
-        <div class="hero-frame">
+        <div class="sobre-frame">
           <Portrait src={foto3} alt="Retrato de Bia Anastasi, psicóloga, de blazer terracota." />
         </div>
         <ul class="credential-list">
@@ -224,93 +246,100 @@ function indexLabel(index: number) {
   </section>
 
   <section class="section section-sage time" aria-labelledby="tempo-titulo">
-    <div class="time-works" aria-hidden="true"></div>
     <div class="wrap">
       <div class="time-mark" data-reveal="fade">
         <img
           class="time-mono"
           src={monograma.src}
-          alt=""
+          alt="Marca BA"
           width={monograma.width}
           height={monograma.height}
           decoding="async"
         />
-        <p class="time-brand">{site.name}</p>
-        <p class="time-area">
-          <span class="logo-rule" aria-hidden="true"></span>
-          {site.area}
-          <span class="logo-rule" aria-hidden="true"></span>
-        </p>
-        <p class="time-sign">{site.line}</p>
       </div>
       <div class="measure" data-reveal="fade">
         <p class="italic-line">{time.line}</p>
-        <h2 id="tempo-titulo">{time.title}</h2>
-        {time.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-        <p class="time-close">{time.close}</p>
+        <h2 id="tempo-titulo"><Mark text={time.title} word="de uma vez" /></h2>
+        {time.paragraphs.map((paragraph) => <p><Rich text={paragraph} /></p>)}
+        <p class="time-close"><Rich text={time.close} /></p>
       </div>
     </div>
   </section>
 
-  <section class="section section-white" id="atendimento">
-    <div class="wrap split">
-      <div data-reveal="left">
+  <section class="section section-sand" id="atendimento">
+    <div class="wrap">
+      <div class="online-head" data-reveal="up">
         <p class="kicker">Atendimento online</p>
-        <h2>{online.title}</h2>
-        <p>{online.lead}</p>
-        <ul class="online-list">
-          {
-            online.items.map((item, index) => (
-              <li class="online-item card" data-reveal={side(index)} data-delay={delay(index)}>
-                <svg class="online-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  {item.icon === 'camera' && (
-                    <g fill="none" stroke="currentColor" stroke-width="1.6">
-                      <path d="M4 8.5h3l1.4-2h7.2L17 8.5h3v9H4z"></path>
-                      <circle cx="12" cy="13" r="2.6"></circle>
-                    </g>
-                  )}
-                  {item.icon === 'calendar' && (
-                    <g fill="none" stroke="currentColor" stroke-width="1.6">
-                      <rect x="4" y="5.5" width="16" height="14" rx="2"></rect>
-                      <path d="M8 4.5v3M16 4.5v3M4 10h16"></path>
-                    </g>
-                  )}
-                  {item.icon === 'message' && (
-                    <g fill="none" stroke="currentColor" stroke-width="1.6">
-                      <path d="M5 6.5h14v9H8l-3 2.5z"></path>
-                    </g>
-                  )}
-                  {item.icon === 'clock' && (
-                    <g fill="none" stroke="currentColor" stroke-width="1.6">
-                      <circle cx="12" cy="12" r="7.2"></circle>
-                      <path d="M12 8.5V12l2.4 1.6"></path>
-                    </g>
-                  )}
-                </svg>
+        <h2 class="online-title">
+          <span class="online-spark" aria-hidden="true"></span>
+          <span class="online-title-text">
+            <Mark text={online.title} word="onde você estiver" />
+          </span>
+          <span class="online-spark" aria-hidden="true"></span>
+        </h2>
+        <p class="online-lead"><Rich text={online.lead} /></p>
+      </div>
+      <ul class="online-list">
+        {
+          online.items.map((item, index) => (
+            <li
+              class:list={['online-item', index % 2 === 1 && 'online-item-accent']}
+              data-reveal={side(index)}
+              data-delay={delay(index)}
+            >
+              <svg class="online-icon" viewBox="0 0 24 24" aria-hidden="true">
+                {item.icon === 'camera' && (
+                  <g fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M4 8.5h3l1.4-2h7.2L17 8.5h3v9H4z"></path>
+                    <circle cx="12" cy="13" r="2.6"></circle>
+                  </g>
+                )}
+                {item.icon === 'calendar' && (
+                  <g fill="none" stroke="currentColor" stroke-width="1.6">
+                    <rect x="4" y="5.5" width="16" height="14" rx="2"></rect>
+                    <path d="M8 4.5v3M16 4.5v3M4 10h16"></path>
+                  </g>
+                )}
+                {item.icon === 'message' && (
+                  <g fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M5 6.5h14v9H8l-3 2.5z"></path>
+                  </g>
+                )}
+                {item.icon === 'clock' && (
+                  <g fill="none" stroke="currentColor" stroke-width="1.6">
+                    <circle cx="12" cy="12" r="7.2"></circle>
+                    <path d="M12 8.5V12l2.4 1.6"></path>
+                  </g>
+                )}
+              </svg>
+              <div class="online-body">
                 <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </li>
-            ))
-          }
-        </ul>
+                <p><Rich text={item.text} /></p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="online-foot" data-reveal="up">
+        <div class="online-media">
+          <Portrait
+            src={foto4}
+            alt="Bia Anastasi no sofá, com o notebook, em um atendimento online."
+            wide
+          />
+        </div>
         <Button href={whatsapp}>{site.cta}</Button>
       </div>
-      <div class="hero-media" data-reveal="right" data-delay="2">
-        <Portrait
-          src={foto4}
-          alt="Bia Anastasi no sofá, com o notebook, em um atendimento online."
-        />
-      </div>
     </div>
   </section>
 
-  <section class="section section-sand" id="faq">
+  <section class="section section-rose" id="faq">
     <div class="wrap">
       <div class="measure" data-reveal="up">
         <p class="kicker">Perguntas frequentes</p>
-        <h2>{faqTitle}</h2>
+        <h2><Mark text={faqTitle} word="psicoterapia" /></h2>
       </div>
-      <div class="faq-list measure">
+      <div class="faq-list">
         {
           faqs.map((item, index) => (
             <details class="faq-item" name="duvidas" data-reveal="up" data-delay={delay(index)}>
@@ -334,7 +363,7 @@ function indexLabel(index: number) {
     <div class="wrap contact-layout">
       <div data-reveal="up">
         <p class="kicker">Contato</p>
-        <h2 id="contato-titulo">{contactIntro.title}</h2>
+        <h2 id="contato-titulo"><Mark text={contactIntro.title} word="olhar para si" /></h2>
         {contactIntro.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
         <p>{contactIntro.note}</p>
         <p class="contact-channels">
