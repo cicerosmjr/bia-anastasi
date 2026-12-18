@@ -165,7 +165,7 @@ section[id] {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: color-mix(in srgb, var(--sand) 88%, transparent);
+  background: var(--white);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid transparent;
   transition:
@@ -175,7 +175,7 @@ section[id] {
 }
 
 .header.is-scrolled {
-  background: color-mix(in srgb, var(--sand) 94%, white);
+  background: var(--white);
   border-bottom-color: var(--line);
   box-shadow: var(--shadow);
 }
@@ -427,7 +427,7 @@ section[id] {
     gap: 0;
     margin: 0;
     padding: var(--space-3) var(--gutter) var(--space-5);
-    background: var(--sand);
+    background: var(--white);
     border-bottom: 1px solid var(--line);
     box-shadow: var(--shadow);
   }

@@ -48,9 +48,15 @@
   background: var(--gold);
 }
 
+.hero.section {
+  overflow: visible;
+}
+
 .hero {
-  padding-top: clamp(2.5rem, 5vw, 4.5rem);
+  padding-top: clamp(1rem, 3vw, 2rem);
+  padding-bottom: 0;
   isolation: isolate;
+  overflow: visible;
   background:
     radial-gradient(ellipse 70% 60% at 18% 42%, color-mix(in srgb, var(--white) 55%, transparent), transparent 70%),
     radial-gradient(ellipse 55% 50% at 88% 20%, color-mix(in srgb, var(--rose) 18%, transparent), transparent 65%),
@@ -66,12 +72,39 @@
   max-width: none;
   height: auto;
   transform: translate(-50%, -50%);
-  opacity: 0.18;
+  opacity: 0.16;
   mix-blend-mode: multiply;
   pointer-events: none;
   user-select: none;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 28%, #000 78%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0%, #000 28%, #000 78%, transparent 100%);
+}
+
+@media (max-width: 899px) {
+  .hero-flora {
+    top: 0;
+    left: 50%;
+    width: 160%;
+    min-height: 100%;
+    transform: translate(-50%, 0);
+    object-fit: cover;
+    object-position: center top;
+    opacity: 0.2;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 12%,
+      #000 78%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 12%,
+      #000 78%,
+      transparent 100%
+    );
+  }
 }
 
 .hero-grid {
@@ -81,8 +114,8 @@
 
 .hero-copy {
   position: relative;
-  z-index: 1;
-  padding: clamp(1.25rem, 2vw, 2rem) 0;
+  z-index: 2;
+  padding: clamp(1.25rem, 2vw, 2rem) 0 clamp(2rem, 4vw, 3.5rem);
 }
 
 .hero-copy h1 {
@@ -112,8 +145,8 @@
 .split {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-7);
-  align-items: center;
+  gap: var(--space-5);
+  align-items: end;
 }
 
 .credential {
@@ -126,78 +159,34 @@
 
 .hero-media {
   position: relative;
-  width: min(100%, 28rem);
+  width: min(100%, 34rem);
   margin-inline: auto;
-  padding: 1.75rem 1.5rem 1.25rem 2.25rem;
+  min-height: clamp(28rem, 78vw, 40rem);
+  display: grid;
+  place-items: end center;
 }
 
-.hero-stack {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
+.hero-cutout {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  width: min(100%, 34rem);
+  filter: drop-shadow(8px 18px 28px rgba(43, 43, 43, 0.18));
 }
 
-.hero-ghost {
-  position: absolute;
+.hero-cutout picture,
+.hero-cutout img {
   display: block;
-  width: 68%;
+  width: 100%;
   height: auto;
-  object-fit: cover;
-  object-position: center 20%;
-  border-radius: 1.35rem;
-  filter: grayscale(0.15) saturate(0.85);
-}
-
-.hero-ghost-a {
-  left: -4%;
-  top: 8%;
-  opacity: 0.28;
-  transform: rotate(-6deg) scale(0.96);
-}
-
-.hero-ghost-b {
-  right: -2%;
-  top: 18%;
-  width: 58%;
-  opacity: 0.18;
-  transform: rotate(7deg) scale(0.9);
+  object-fit: contain;
+  object-position: bottom center;
 }
 
 @media (max-width: 699px) {
-  .hero-ghost-a,
-  .hero-ghost-b {
-    opacity: 0.14;
-  }
-
   .hero-media {
-    padding: 1.25rem 1rem 0.85rem 1.35rem;
+    min-height: clamp(22rem, 88vw, 30rem);
   }
-}
-
-.hero-frame {
-  position: relative;
-  z-index: 1;
-  max-width: 100%;
-  margin-inline: 0;
-  border-radius: 1.6rem;
-  box-shadow:
-    16px 24px 48px rgba(43, 43, 43, 0.16),
-    0 2px 0 color-mix(in srgb, var(--gold) 35%, transparent);
-}
-
-.hero-frame::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  inset: 7% -9% -7% 10%;
-  border: 1.5px solid var(--gold);
-  border-radius: 1.85rem;
-  pointer-events: none;
-}
-
-.hero-frame .portrait {
-  box-shadow: 0 18px 40px rgba(104, 122, 107, 0.22);
 }
 
 .portrait {
@@ -754,22 +743,33 @@
   line-height: 1.55;
 }
 
+.atendimento {
+  isolation: isolate;
+}
+
+.atendimento::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--atendimento-photo);
+  background-repeat: no-repeat;
+  background-position: center 30%;
+  background-size: cover;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.atendimento .wrap {
+  position: relative;
+  z-index: 1;
+}
+
 .online-foot {
   display: grid;
   gap: var(--space-5);
   justify-items: center;
   text-align: center;
-}
-
-.online-media {
-  width: min(100%, 34rem);
-  overflow: hidden;
-  border-radius: 1.5rem;
-  box-shadow: 12px 20px 44px rgba(43, 43, 43, 0.12);
-}
-
-.online-media .portrait {
-  border-radius: 1.5rem;
 }
 
 @media (min-width: 768px) {
@@ -1246,20 +1246,27 @@
 
 @media (min-width: 900px) {
   .hero-grid {
-    grid-template-columns: minmax(18rem, 0.95fr) minmax(0, 1.15fr);
-    gap: clamp(2rem, 4vw, 4rem);
-    align-items: center;
+    grid-template-columns: minmax(22rem, 1.05fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: end;
+    min-height: min(78vh, 46rem);
   }
 
   .hero-media {
-    width: min(100%, 32rem);
+    width: min(100%, 40rem);
+    min-height: min(78vh, 46rem);
     margin-inline: 0;
     justify-self: start;
-    padding: 2.25rem 1.75rem 1.5rem 2.75rem;
+    align-self: end;
+  }
+
+  .hero-cutout {
+    width: min(100%, 40rem);
   }
 
   .hero-copy {
-    padding-left: 0.5rem;
+    padding: 2rem 0 4.5rem 0.25rem;
+    align-self: center;
   }
 
   .split,
@@ -1398,10 +1405,6 @@
   .contact .btn,
   .section-sage .btn {
     width: 100%;
-  }
-
-  .hero-frame::before {
-    inset: 6% -4% -4% 5%;
   }
 }
 
